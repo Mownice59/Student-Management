@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Marks Form</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="container mt-4">
+  <h2>Marks Form</h2>
+  <form id="marksForm">
+    <div class="mb-3">
+      <label for="rollNo" class="form-label">Roll No</label>
+      <input type="text" class="form-control" id="rollNo" required>
+    </div>
+    <div class="mb-3">
+      <label for="subject" class="form-label">Subject</label>
+      <input type="text" class="form-control" id="subject" required>
+    </div>
+    <div class="mb-3">
+      <label for="theory" class="form-label">Theory Marks</label>
+      <input type="number" class="form-control" id="theory" required>
+    </div>
+    <div class="mb-3">
+      <label for="practical" class="form-label">Practical Marks</label>
+      <input type="number" class="form-control" id="practical" required>
+    </div>
+    <button type="submit" class="btn btn-success">Add Marks</button>
+  </form>
+</div>
+
+<div class="container mt-4">
+  <h3>Marks List</h3>
+  <table class="table table-bordered mt-3">
+    <thead>
+      <tr>
+        <th>Roll No</th>
+        <th>Subject</th>
+        <th>Theory</th>
+        <th>Practical</th>
+        <th>Total</th>
+        <th>Percentage</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody id="marksTable">
+    </tbody>
+  </table>
+</div>
+
+<script>
+  let marksList = [];
+
+  // Render Table
+  function renderMarksTable() {
+    const table = document.getElementById("marksTable");
+    table.innerHTML = "";
+    marksList.forEach((mark, index) => {
+      table.innerHTML += `
+        <tr>
+          <td>${mark.rollNo}</td>
+          <td>${mark.subject}</td>
+          <td>${mark.theory}</td>
+          <td>${mark.practical}</td>
+          <td>${mark.total}</td>
+          <td>${mark.percentage}%</td>
+          <td>
+            <button class="btn btn-sm btn-primary" onclick="editMarks(${index})">Edit</button>
+            <button class="btn btn-sm btn-danger" onclick="deleteMarks(${index})">Delete</button>
+          </td>
+        </tr>
+      `;
+    });
+  }
+
+  // Add Marks
+  document.getElementById("marksForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    const theory = parseInt(document.getElementById("theory").value);
+    const practical = parseInt(document.getElementById("practical").value);
+    const total = theory + practical;
+    const percentage = ((total / 200) * 100).toFixed(2); // assuming 200 max
+
+    const mark = {
+      rollNo: document.getElementById("rollNo").value,
+      subject: document.getElementById("subject").value,
+      theory: theory,
+      practical: practical,
+      total: total,
+      percentage: percentage
+    };
+
+    marksList.push(mark);
+    renderMarksTable();
+    this.reset();
+  });
+
+  // Delete Marks
+  function deleteMarks(index) {
+    marksList.splice(index, 1);
+    renderMarksTable();
+  }
+
+  // Edit Marks
+  function editMarks(index) {
+    const mark = marksList[index];
+    document.getElementById("rollNo").value = mark.rollNo;
+    document.getElementById("subject").value = mark.subject;
+    document.getElementById("theory").value = mark.theory;
+    document.getElementById("practical").value = mark.practical;
+
+    marksList.splice(index, 1);
+    renderMarksTable();
+  }
+</script>
+
+</body>
+</html>

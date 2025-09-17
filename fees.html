@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Fees Form</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="container mt-4">
+  <h2>Fees Transaction</h2>
+  <form id="feesForm">
+    <div class="mb-3">
+      <label for="rollNo" class="form-label">Roll No</label>
+      <input type="text" class="form-control" id="rollNo" required>
+    </div>
+    
+     <div class="mb-3">
+      <label for="amount" class="form-label">semester</label>
+      <input type="number" class="form-control" id="amount" required>
+    </div>
+   
+    <div class="mb-3">
+      <label for="amount" class="form-label"> Fees Amount</label>
+      <input type="number" class="form-control" id="amount" required>
+    </div>
+    <div class="mb-3">
+      <label for="mode" class="form-label">Payment Mode</label>
+      <select class="form-control" id="mode" required>
+        <option value="Cash">Cash</option>
+        <option value="Card">Card</option>
+        <option value="Online">UPI</option>
+      </select>
+    </div>
+    <button type="submit" class="btn btn-success">Add Fees</button>
+  </form>
+</div>
+
+<div class="container mt-4">
+  <h3>Fees List</h3>
+  <table class="table table-bordered mt-3">
+    <thead>
+      <tr>
+        <th>Roll No</th>
+        <th>Amount</th>
+        <th>Mode</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody id="feesTable">
+    </tbody>
+  </table>
+</div>
+
+<!-- ✅ JS Section -->
+<script>
+  // Array to store fees
+  let feesList = [];
+
+  // Function to display table data
+  function renderFeesTable() {
+    const table = document.getElementById("feesTable");
+    table.innerHTML = "";
+    feesList.forEach((fee, index) => {
+      let row = `
+        <tr>
+          <td>${fee.rollNo}</td>
+          <td>${fee.amount}</td>
+          <td>${fee.mode}</td>
+          <td>
+            <button class="btn btn-sm btn-primary" onclick="editFee(${index})">Edit</button>
+            <button class="btn btn-sm btn-danger" onclick="deleteFee(${index})">Delete</button>
+          </td>
+        </tr>
+      `;
+      table.innerHTML += row;
+    });
+  }
+
+  // Form Submit = Add Fee
+  document.getElementById("feesForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    const fee = {
+      rollNo: document.getElementById("rollNo").value,
+      amount: document.getElementById("amount").value,
+      mode: document.getElementById("mode").value
+    };
+    feesList.push(fee); 
+    renderFeesTable();    
+    this.reset();         
+  });
+
+  // Delete Fee
+  function deleteFee(index) {
+    feesList.splice(index, 1);
+    renderFeesTable();
+  }
+
+  // Edit Fee
+  function editFee(index) {
+    const fee = feesList[index];
+    document.getElementById("rollNo").value = fee.rollNo;
+    document.getElementById("amount").value = fee.amount;
+    document.getElementById("mode").value = fee.mode;
+
+    feesList.splice(index, 1); 
+    renderFeesTable();
+  }
+</script>
+
+</body>
+</html>

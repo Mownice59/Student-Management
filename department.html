@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Department Form</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="container mt-4">
+  <h2>Department </h2>
+  <form id="departmentForm">
+    <div class="mb-3">
+      <label for="deptId" class="form-label">Department ID</label>
+      <input type="text" class="form-control" id="deptId" required>
+    </div>
+    <div class="mb-3">
+      <label for="deptName" class="form-label">Department Name</label>
+      <input type="text" class="form-control" id="deptName" required>
+    </div>
+     <div class="mb-3">
+      <label for="deptName" class="form-label">Degree type</label>
+     
+       <select class="form-control" id="mode" required>
+       <option value="Card"></option>
+        <option value="Cash">UG</option>
+        <option value="Card">PG</option>
+     
+      </select>
+    </div>
+     <div class="mb-3">
+      <label for="deptName" class="form-label">No.Year</label>
+      <input type="number" class="form-control" id="deptName" required>
+    </div>
+     <div class="mb-3">
+      <label for="deptName" class="form-label">No.Semester</label>
+      <input type="number" class="form-control" id="deptName" required>
+    </div>
+    <button type="submit" class="btn btn-success">Add Department</button>
+  </form>
+</div>
+
+<div class="container mt-4">
+  <h3>Department List</h3>
+  <table class="table table-bordered mt-3">
+    <thead>
+      <tr>
+        <th>Department ID</th>
+        <th>Department Name</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody id="departmentTable">
+    </tbody>
+  </table>
+</div>
+
+<!-- ✅ JS Section -->
+<script>
+  // Array to store departments
+  let departments = [];
+
+  // Function to display table data
+  function renderDeptTable() {
+    const table = document.getElementById("departmentTable");
+    table.innerHTML = "";
+    departments.forEach((dept, index) => {
+      let row = `
+        <tr>
+          <td>${dept.deptId}</td>
+          <td>${dept.deptName}</td>
+          <td>
+            <button class="btn btn-sm btn-primary" onclick="editDepartment(${index})">Edit</button>
+            <button class="btn btn-sm btn-danger" onclick="deleteDepartment(${index})">Delete</button>
+          </td>
+        </tr>
+      `;
+      table.innerHTML += row;
+    });
+  }
+
+  // Form Submit = Add Department
+  document.getElementById("departmentForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    const dept = {
+      deptId: document.getElementById("deptId").value,
+      deptName: document.getElementById("deptName").value
+    };
+    departments.push(dept); 
+    renderDeptTable();    
+    this.reset();         
+  });
+
+  // Delete Department
+  function deleteDepartment(index) {
+    departments.splice(index, 1);
+    renderDeptTable();
+  }
+
+  // Edit Department
+  function editDepartment(index) {
+    const dept = departments[index];
+    document.getElementById("deptId").value = dept.deptId;
+    document.getElementById("deptName").value = dept.deptName;
+
+    departments.splice(index, 1); 
+    renderDeptTable();
+  }
+</script>
+
+</body>
+</html>

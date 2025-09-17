@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Courses Form</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="container mt-4">
+  <h2>Course </h2>
+  <form id="courseForm">
+    <div class="mb-3">
+      <label for="id" class="form-label">ID</label>
+      <input type="text" class="form-control" id="id" required>
+    </div>
+    <div class="mb-3">
+      <label for="department" class="form-label">Department</label>
+      <input type="text" class="form-control" id="department" required>
+    </div>
+    <div class="mb-3">
+      <label for="subject" class="form-label">Subject</label>
+      <input type="text" class="form-control" id="subject" required>
+    </div>
+    <button type="submit" class="btn btn-success">Add Course</button>
+  </form>
+</div>
+
+<div class="container mt-4">
+  <h3>Courses List</h3>
+  <table class="table table-bordered mt-3">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Department</th>
+        <th>Subject</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody id="courseTable">
+    </tbody>
+  </table>
+</div>
+
+<script>
+  let courseList = [];
+
+  // Render Courses Table
+  function renderCourses() {
+    const table = document.getElementById("courseTable");
+    table.innerHTML = "";
+    courseList.forEach((c, index) => {
+      table.innerHTML += `
+        <tr>
+          <td>${c.id}</td>
+          <td>${c.department}</td>
+          <td>${c.subject}</td>
+          <td>
+            <button class="btn btn-sm btn-primary" onclick="editCourse(${index})">Edit</button>
+            <button class="btn btn-sm btn-danger" onclick="deleteCourse(${index})">Delete</button>
+          </td>
+        </tr>
+      `;
+    });
+  }
+
+  // Add Course
+  document.getElementById("courseForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    const course = {
+      id: document.getElementById("id").value,
+      department: document.getElementById("department").value,
+      subject: document.getElementById("subject").value
+    };
+    courseList.push(course);
+    renderCourses();
+    this.reset();
+  });
+
+  // Delete Course
+  function deleteCourse(index) {
+    courseList.splice(index, 1);
+    renderCourses();
+  }
+
+  // Edit Course
+  function editCourse(index) {
+    const course = courseList[index];
+    document.getElementById("id").value = course.id;
+    document.getElementById("department").value = course.department;
+    document.getElementById("subject").value = course.subject;
+    courseList.splice(index, 1);
+    renderCourses();
+  }
+</script>
+
+</body>
+</html>
